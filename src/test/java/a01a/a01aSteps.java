@@ -58,4 +58,27 @@ public class a01aSteps {
     }
 
 
+    @When("the user selects an adjacent cell at position \\({int}, {int})")
+    public void theUserSelectsAnAdjacentCellAtPosition(int x, int y) {
+        this.logic.hit(new Position(x, y));
+    }
+
+    @Then("the cell at position \\({int}, {int}) should not be marked")
+    public void theCellAtPositionShouldNotBeMarked(int x, int y) {
+        Optional<Integer> mark = this.logic.getMark(new Position(x, y));
+        Assertions.assertTrue(mark.isEmpty(), "The cell should be empty");
+    }
+
+    @Then("the mark {int} should move to position \\({int}, {int})")
+    public void theMarkShouldMoveToPosition(int expectedMark, int x, int y) {
+        Optional<Integer> mark = this.logic.getMark(new Position(x, y));
+        Assertions.assertTrue(mark.isPresent(), "The target cell is empty");
+        Assertions.assertEquals(expectedMark, mark.get(), "The mark is incorrect");
+    }
+
+    @Then("the cell at position \\({int}, {int}) should be empty")
+    public void theCellAtPositionShouldBeEmpty(int x, int y) {
+        Optional<Integer> mark = this.logic.getMark(new Position(x, y));
+        Assertions.assertTrue(mark.isEmpty(), "The old position should be empty after movement");
+    }
 }
