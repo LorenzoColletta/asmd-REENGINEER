@@ -81,4 +81,19 @@ public class a01aSteps {
         Optional<Integer> mark = this.logic.getMark(new Position(x, y));
         Assertions.assertTrue(mark.isEmpty(), "The old position should be empty after movement");
     }
+
+    @Given("the movement phase has been triggered by clicking the adjacent cell at \\({int}, {int})")
+    public void theMovementPhaseHasBeenTriggered(int x, int y) {
+        this.logic.hit(new Position(x, y));
+    }
+
+    @When("the user clicks any cell, for example at position \\({int}, {int})")
+    public void theUserClicksAnyCellForExampleAtPosition(int x, int y) {
+        this.logic.hit(new Position(x, y));
+    }
+
+    @When("the user clicks another cell, for example at position \\({int}, {int})")
+    public void theUserClicksAnotherCellForExampleAtPosition(int x, int y) {
+        this.logic.hit(new Position(x, y));
+    }
 }
