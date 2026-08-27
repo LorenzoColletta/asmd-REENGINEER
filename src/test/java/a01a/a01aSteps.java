@@ -96,4 +96,14 @@ public class a01aSteps {
     public void theUserClicksAnotherCellForExampleAtPosition(int x, int y) {
         this.logic.hit(new Position(x, y));
     }
+
+    @When("the user clicks any cell to move the marks again")
+    public void theUserClicksAnyCellToMoveTheMarksAgain() {
+        this.logic.hit(new Position(0, 0));
+    }
+
+    @Then("the game should be over")
+    public void theGameShouldBeOver() {
+        Assertions.assertTrue(this.logic.isOver(), "The game should be over, but it is still running");
+    }
 }
