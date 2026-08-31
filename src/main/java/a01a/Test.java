@@ -27,6 +27,8 @@ public class Test {
 
 
     public static void main(String[] args) throws java.io.IOException {
-        new GUI(10);
+        int size = 10;
+        Logic logic = new LogicLogDecorator(new LogicImpl(size), new ConsoleLog());
+        new GUI(size, logic);
     }
 }

@@ -12,10 +12,10 @@ public class GUI extends JFrame {
     private final Map<JButton, Position> cells = new HashMap<>();
     private final Logic logic;
 
-    public GUI(int size) {
+    public GUI(int size, Logic logic) {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(70*size, 70*size);
-        this.logic = new LogicImpl(size);
+        this.logic = logic;
 
         JPanel panel = new JPanel(new GridLayout(size,size));
         this.getContentPane().add(panel);
