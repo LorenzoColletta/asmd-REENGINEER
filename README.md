@@ -1,6 +1,6 @@
 # ASMD Reengineer tasks
 
-This repo contains the execution of the subsequent tasks, developed on [this project](https://bitbucket.org/mviroli/oop2023-esami/src/master/a01a/sol2/):
+This repo contains the execution of the subsequent tasks, developed on [this project](https://bitbucket.org/mviroli/oop2023-esami/src/master/a01a/sol2/).
 
 ## Branch `lab01-reengineer`: executes the Lab01 REENGINEER task
 
